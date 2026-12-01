@@ -1,6 +1,32 @@
-[English](README.md) | 简体中文
-
 # 地图导航
+
+[English](README.md) | [简体中文](README_zh.md)
+
+## 节点接口与接线
+
+让移动底盘驶向地图坐标系下的目标。导航节点结合行驶授权、定位健康状态和底盘反馈生成运动指令。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `navigation` | `tick`, `finish`, `policy_command`, `control`, `localization_health`, `base_feedback` | `status`, `locomotion_command` | 调用方 / 定位 / 机器人 | 机器人 / 调用方 |
+
+命令定义 · [pyproject.toml](pyproject.toml) (`navigation`)
+
+端口定义 · [interfaces.md](docs/interfaces.md) · [config.py](src/navigation/config.py) · [node.py](src/navigation/node.py)
+
+示例接线
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `navigation/policy_command`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [接口实现](src/navigation/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
