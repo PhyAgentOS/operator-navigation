@@ -1,6 +1,32 @@
+# Map navigation
+
 [English](README.md) | [简体中文](README_zh.md)
 
-# Map navigation
+## Node interfaces and wiring
+
+Drive a mobile base toward a map-frame goal. The navigation node checks control authorization, localization health and base feedback before producing locomotion commands.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `navigation` | `tick`, `finish`, `policy_command`, `control`, `localization_health`, `base_feedback` | `status`, `locomotion_command` | caller / localization / robot | robot / caller |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`navigation`)
+
+Port definitions · [interfaces.md](docs/interfaces.md) · [config.py](src/navigation/config.py) · [node.py](src/navigation/node.py)
+
+Example connections
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `navigation/policy_command`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/navigation/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
